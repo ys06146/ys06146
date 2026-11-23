@@ -14,6 +14,19 @@ I'm a **Data Science B.S. student at the University of Wisconsin–Madison**, gr
 
 ## Selected Projects
 
+### Bat Ears · Acoustic Hand Tracking
+**Project lead · Data collection & classification · MadHacks 2026 team project**
+
+A browser-based prototype that estimates 3D hand movement using a laptop's built-in speakers and microphone, with the camera used only to collect training labels.
+
+- **My role:** set the 3D-tracking project direction and collected real-device recordings for the team's data and classification work.
+- The team combined stereo acoustic sensing, I/Q phase features, and a webcam-supervised neural mapping with an interactive three.js hologram.
+- **Team evaluation:** leave-one-session-out testing across **16 sessions** measured **3.3 / 4.2 / 2.9 cm RMS error** for left-right / depth / vertical movement over 250 ms windows.
+
+**Stack:** JavaScript, Web Audio API, AudioWorklet, Python, MediaPipe, three.js  
+**Status:** experimental prototype; 3D evaluation covers one person and one laptop, within roughly 45 cm.  
+[Project repository](https://github.com/ys06146/Bat_ears) · [Acoustic tracking engine](https://github.com/ys06146/Bat_ears/blob/main/web/bat3d.js) · [Team roles & evaluation](https://github.com/ys06146/Bat_ears/blob/main/TEAM.md)
+
 ### MoDoc AI · FeverCoach Web & CMS Migration
 **Full-stack & cloud contribution · Industry-academic collaboration · Oct 2026–present**
 
