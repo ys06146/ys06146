@@ -63,15 +63,30 @@ A mobile navigation prototype for blind and low-vision users.
 [Original team repository](https://github.com/jjaeyun01/SENSEA) · [Camera & inference pipeline](https://github.com/jjaeyun01/SENSEA/blob/main/mobile/src/vision/createNativeSession.ts) · [Tracking logic](https://github.com/jjaeyun01/SENSEA/blob/main/mobile/src/vision/hazards.mjs)
 
 ### CASMI 2026 · Molecular Structure Retrieval
-**ML pipeline contribution · Team competition project**
+**ML retrieval & reranking contribution · Team competition project**
 
-Ranking molecular structure candidates from tandem mass spectra.
+Ranking molecular structures from tandem mass spectra using learned representations, candidate retrieval, and evidence-based reranking.
 
-- **My work:** integrated pretrained MIST, FRIGID, ICEBERG, and public DreaMS components, with structure deduplication and weighted reciprocal rank fusion.
-- Improved the **official public MRR@25 from 0.239 to 0.265**; validated 25 unique candidates for each of 400 public inputs and reused cached scores in expanded-pool experiments.
+- **My work:** integrated pretrained spectral models with FPNet-based retrieval, mass-constrained PubChem candidates, structure deduplication, and rank fusion. The submitted own-line pipeline improved **official public MRR@25 from 0.239 to 0.426**.
+- Trained a new spectrum-to-structure representation on **82,951 training structures**, excluding the local validation structures; evaluated pairwise reranking on **1,188 unique held-out structures** across six conditions.
+- **Local v91 result:** on 750 reference/catalog-masked compounds, MRR increased **0.3115 → 0.3197** and top-1 hits **123 → 130**, with all **536 top-25 hits** retained. This reranker has **not been submitted** and does not change the official score.
 
-**Stack:** Python, PyTorch, RDKit, rank fusion  
-**Status:** ongoing competition work; the score is a public evaluation result.
+**Stack:** Python, PyTorch, RDKit, molecular retrieval, rank fusion  
+**Status:** ongoing team competition; no final rank or award claimed.  
+[Project summary & evaluation scope](projects/CASMI_Quantum_2026.md#casmi-2026) · [Submitted Kaggle notebook](https://www.kaggle.com/code/seojinskr/bravo-casmi26-safe87-v22r9bc2g2r15?scriptVersionId=375585620)
+
+### Quantum Circuit Compilation · Reversible Decoder Optimization
+**Circuit implementation, resource optimization & validation · Team competition project**
+
+Building and evaluating reversible finite-field decoding circuits for Google's Verifiable Quantum Circuit Compilation competition.
+
+- **My work:** developed and benchmarked decoding circuits, balancing qubit allocation, Toffoli cost, and value/phase correctness.
+- **Latest reviewed local candidate:** **918 qubits**, with a minimum **66.33× baseline-to-candidate DQI cost ratio** across four **102,400-shot** verifier runs; **zero observed value/phase errors** in those 409,600 shots.
+- Replayed **1,024 fixed failure-regression cases** and **2,304 error-weight-balanced cases** with zero observed errors; independently rebuilt the circuit and confirmed an identical SHA-256 hash.
+
+**Stack:** Python, KickMix, Linux/WSL, reversible arithmetic, reproducible verification  
+**Status:** December 10 local research snapshot; **not submitted to Kaggle**. Cost ratio is not runtime speedup or a leaderboard score. Sampled checks do not prove correctness for every input; additional corner-case validation remains open.  
+[Project summary & verification limits](projects/CASMI_Quantum_2026.md#quantum-circuit-compilation) · [Earlier team integration dashboard](https://ys06146.github.io/quantum-team-dashboard/progress.html)
 
 ## Work Highlights
 
