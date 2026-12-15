@@ -1,23 +1,26 @@
 # CASMI & Quantum Project Notes
-Updated December 10, 2026. Selected work by Seojin Bae within team projects. These summaries distinguish submitted competition results from local experiments. Research repositories remain private.
+Selected work by Seojin Bae. The CASMI results were checked on December 15, 2026. The quantum project section reflects the December 10, 2026 evaluation. Research repositories remain private.
 
 ## CASMI 2026
 **Molecular structure retrieval from tandem mass spectra**
 
-I worked on integrating pretrained spectral models, FPNet-based candidate retrieval, mass-constrained PubChem search, structure deduplication, score provenance, rank fusion, and reranking experiments.
+### Kaggle result
+Our five-person team, **seojinskr**, ranked **15th among 7,400+ teams** on the [Enveda CASMI 2026 private leaderboard](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard) with **MRR@25 of 0.443**. As of December 15, 2026, the competition had closed and Kaggle marked the standings as preliminary pending verification.
 
-### Submitted milestone
-The own-line safe87 submission reached **public MRR@25 0.426**, compared with an earlier 0.239 baseline. The November 30 experiment record identifies submission **59128265** and [this Kaggle notebook version](https://www.kaggle.com/code/seojinskr/bravo-casmi26-safe87-v22r9bc2g2r15?scriptVersionId=375585620). This is a documented submitted milestone, not a newly refreshed leaderboard position. MRR is a ranking metric, not classification accuracy.
+[The competition](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) asked each team to rank up to 25 possible molecular structures for each spectrum. The score averages the reciprocal rank of the correct structure, with zero credit if it is absent from the top 25.
 
-### Newer local work
-- Trained a new spectrum/structure representation on **82,951 distinct training structures**, excluding structures reserved for the local validation.
-- Evaluated pairwise reranking on **1,188 unique held-out structures** under six conditions. The same 750 natural-product structures are evaluated with and without catalog/reference information; they are not counted twice.
-- On that **750-compound reference/catalog-masked panel**, local MRR increased **0.3115 to 0.3197**; top-1 correct results increased **123 to 130**, and top-25 correct results remained **536**.
-- The paired-bootstrap 95% interval for the MRR difference was **+0.0047 to +0.0123**. All six evaluation-condition MRRs rose, but only three intervals excluded zero.
-- The v91 reranker is **local and unsubmitted**. Its local scores should not be treated as a new Kaggle score or a forecast for the hidden test set.
+### My contribution
+I combined pretrained spectral models with FPNet retrieval and mass-filtered PubChem searches, deduplicated candidate structures, and fused rankings. I also tracked the source of each candidate score so I could compare reranking strategies without repeating inference.
+
+My submissions improved from **0.239 to 0.496 public MRR@25**. An [earlier submission](https://www.kaggle.com/code/seojinskr/bravo-casmi26-safe87-v22r9bc2g2r15?scriptVersionId=375585620) scored 0.426. The public and private scores measure different test subsets.
+
+### Local evaluation
+- I trained a spectrum-to-structure model on **82,951 distinct structures** and reserved **1,188 unique structures** for six evaluation conditions.
+- On a subset of **750 compounds** with reference and catalog information masked, the v91 reranker improved MRR from **0.3115 to 0.3197** and first-place matches from **123 to 130**. It retained all **536 top-25 matches**.
+- The paired-bootstrap 95% interval for the MRR difference on that subset was **+0.0047 to +0.0123**. MRR rose under all six conditions, with three intervals excluding zero. The same 750 compounds were also tested with reference and catalog information available.
 
 ### Attribution and limits
-Public pretrained MIST, FRIGID, ICEBERG, and DreaMS components are used where applicable; I do not claim to have invented them. Training exclusion for the new model does not establish non-overlap with every public pretrained corpus. No final competition rank, award, or measured GPU speedup is claimed.
+The pipeline used pretrained components from MIST, FRIGID, ICEBERG, and DreaMS. I excluded the held-out structures when training my model. Overlap with public pretraining corpora remains unverified. The v91 results above come from a local experiment.
 
 **Technologies:** Python, PyTorch, RDKit, candidate retrieval, rank fusion, cached scoring, experimental validation.
 
