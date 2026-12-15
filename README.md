@@ -14,6 +14,17 @@ I'm a **Data Science B.S. student at the University of Wisconsin–Madison**, gr
 
 ## Selected Projects
 
+### Enveda CASMI 2026 · Molecular Structure Retrieval
+**[15th among 7,400+ teams](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard) · Preliminary Kaggle private leaderboard · MRR@25 of 0.443**
+
+Our five-person team, **seojinskr**, ranked candidate molecular structures from tandem mass spectra. The result above reflects the standings on December 15, 2026.
+
+- I combined pretrained spectral models with FPNet retrieval and mass-filtered PubChem searches, removed duplicate structures, and fused candidate rankings. My submissions improved from **0.239 to 0.496** on the public leaderboard.
+- I trained a spectrum-to-structure model on **82,951 structures** and evaluated reranking on **1,188 held-out structures** across six conditions. In one local test on 750 compounds, reranking increased first-place matches from **123 to 130** while preserving all **536** top-25 matches.
+
+**Stack:** Python, PyTorch, RDKit  
+[Methods and evaluation](projects/CASMI_Quantum_2026.md#casmi-2026) · [Kaggle competition](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
+
 ### Bat Ears · Acoustic Hand Tracking
 **Project lead · Data collection & classification · MadHacks 2026 team project**
 
@@ -61,19 +72,6 @@ A mobile navigation prototype for blind and low-vision users.
 **Stack:** React Native, TypeScript, VisionCamera, TensorFlow Lite  
 **Status:** assistive prototype; formal user evaluation is in preparation.  
 [Original team repository](https://github.com/jjaeyun01/SENSEA) · [Camera & inference pipeline](https://github.com/jjaeyun01/SENSEA/blob/main/mobile/src/vision/createNativeSession.ts) · [Tracking logic](https://github.com/jjaeyun01/SENSEA/blob/main/mobile/src/vision/hazards.mjs)
-
-### CASMI 2026 · Molecular Structure Retrieval
-**ML retrieval & reranking contribution · Team competition project**
-
-Ranking molecular structures from tandem mass spectra using learned representations, candidate retrieval, and evidence-based reranking.
-
-- **My work:** integrated pretrained spectral models with FPNet-based retrieval, mass-constrained PubChem candidates, structure deduplication, and rank fusion. The submitted own-line pipeline improved **official public MRR@25 from 0.239 to 0.426**.
-- Trained a new spectrum-to-structure representation on **82,951 training structures**, excluding the local validation structures; evaluated pairwise reranking on **1,188 unique held-out structures** across six conditions.
-- **Local v91 result:** on 750 reference/catalog-masked compounds, MRR increased **0.3115 → 0.3197** and top-1 hits **123 → 130**, with all **536 top-25 hits** retained. This reranker has **not been submitted** and does not change the official score.
-
-**Stack:** Python, PyTorch, RDKit, molecular retrieval, rank fusion  
-**Status:** ongoing team competition; no final rank or award claimed.  
-[Project summary & evaluation scope](projects/CASMI_Quantum_2026.md#casmi-2026) · [Submitted Kaggle notebook](https://www.kaggle.com/code/seojinskr/bravo-casmi26-safe87-v22r9bc2g2r15?scriptVersionId=375585620)
 
 ### Quantum Circuit Compilation · Reversible Decoder Optimization
 **Circuit implementation, resource optimization & validation · Team competition project**
