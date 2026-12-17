@@ -1,11 +1,13 @@
 # CASMI & Quantum Project Notes
-Selected work by Seojin Bae. The CASMI results were checked on December 15, 2026. The quantum project section reflects the December 10, 2026 evaluation. Research repositories remain private.
+Selected work by Seojin Bae. Kaggle awarded the CASMI gold medal on December 14, 2026. The quantum project section reflects the December 10, 2026 evaluation. Research repositories remain private.
 
 ## CASMI 2026
 **Molecular structure retrieval from tandem mass spectra**
 
 ### Kaggle result
-Our five-person team, **seojinskr**, ranked **15th among 7,400+ teams** on the [Enveda CASMI 2026 private leaderboard](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard) with **MRR@25 of 0.443**. As of December 15, 2026, the competition had closed and Kaggle marked the standings as preliminary pending verification.
+**[Kaggle Competition Gold Medalist](https://www.kaggle.com/seojinskr/competitions) · 15th of 7,275 teams (top 0.21%)**
+
+Our five-person team, **seojinskr**, scored **0.443 MRR@25** on the [final Enveda CASMI 2026 private leaderboard](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard).
 
 [The competition](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) asked each team to rank up to 25 possible molecular structures for each spectrum. The score averages the reciprocal rank of the correct structure, with zero credit if it is absent from the top 25.
 
@@ -52,4 +54,4 @@ In November, I reproduced and independently verified a teammate's inverse-square
 - **Systems / compiler / optimization:** reversible arithmetic, memory/resource tradeoffs, failure reproduction, and cost-aware benchmarking.
 - **Backend / data infrastructure:** reproducible pipelines, structure identity checks, cached scoring, verification automation, and artifact provenance.
 
-These are ongoing team projects. Performance figures retain their evaluation scope, and individual work is distinguished from team milestones.
+Both projects were team efforts. The CASMI placement reflects the team’s final result. The December quantum benchmarks are local measurements.
