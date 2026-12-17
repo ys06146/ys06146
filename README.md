@@ -15,9 +15,9 @@ I'm a **Data Science B.S. student at the University of Wisconsin–Madison**, gr
 ## Selected Projects
 
 ### Enveda CASMI 2026 · Molecular Structure Retrieval
-**[15th among 7,400+ teams](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard) · Preliminary Kaggle private leaderboard · MRR@25 of 0.443**
+**🥇 [Kaggle Competition Gold Medalist](https://www.kaggle.com/seojinskr/competitions) · [15th of 7,275 teams](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard) (top 0.21%)**
 
-Our five-person team, **seojinskr**, ranked candidate molecular structures from tandem mass spectra. The result above reflects the standings on December 15, 2026.
+Our five-person team, **seojinskr**, ranked candidate molecular structures from tandem mass spectra and scored **0.443 MRR@25** on the final private leaderboard.
 
 - I combined pretrained spectral models with FPNet retrieval and mass-filtered PubChem searches, removed duplicate structures, and fused candidate rankings. My submissions improved from **0.239 to 0.496** on the public leaderboard.
 - I trained a spectrum-to-structure model on **82,951 structures** and evaluated reranking on **1,188 held-out structures** across six conditions. In one local test on 750 compounds, reranking increased first-place matches from **123 to 130** while preserving all **536** top-25 matches.
